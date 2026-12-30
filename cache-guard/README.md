@@ -11,9 +11,9 @@ A fork of [cache-tax](https://github.com/karanb192/cache-tax) 2.8.0 (MIT, by Kar
 - Sending while cold asks **Needs your input**: "Send anyway" or "Don't send", with the cost.
 - The status row has a **Copy handoff** button.
 
-![The cache-guard card above the prompt box, with the Needs your input question](../docs/cache-guard-card-desktop.png)
+![The cache-guard card above the prompt box while the cache is cold](../docs/cache-guard-card-desktop.svg)
 
-*Illustration of the desktop app: the card above the prompt box while the cache is cold, and the question before a cold send.*
+*Illustration of the desktop app: the card above the prompt box while the cache is cold, with the default one-hour cache lifetime.*
 
 ### Terminal
 
@@ -24,7 +24,7 @@ A fork of [cache-tax](https://github.com/karanb192/cache-tax) 2.8.0 (MIT, by Kar
 ```
 [>] CACHE TAX
     The prompt cache is cold
-    The prompt cache went cold 0m ago.
+    The prompt cache went cold 12m ago.
 
 Send it now                                 A warm turn
 $0.02                                       $0.00

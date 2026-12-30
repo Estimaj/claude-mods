@@ -8,7 +8,7 @@ A bar beside the prompt box that shows how much of your usage limit is spent.
 
 ![The usage bar beside the prompt box in the desktop app](../docs/usage-widget-desktop.png)
 
-*Illustration of the desktop app: the bar beside the prompt box, with the percentage.*
+*Desktop app: the usage bar beside the prompt box.*
 
 ### Terminal
 
