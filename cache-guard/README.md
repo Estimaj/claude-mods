@@ -1,12 +1,15 @@
 # cache-guard
 
-Part of [claude-mods](../README.md), a set of three independent plugins. Install only this one.
+Part of [claude-mods](../README.md), a set of three independent plugins. Install only this one. It runs in the Claude desktop app and in the terminal.
 
 A fork of [cache-tax](https://github.com/karanb192/cache-tax) 2.8.0 (MIT, by Karan Bansal). It keeps cache-tax's guard, status row and options. It changes one thing: the keep-warm ping asks for a **handoff note** instead of the one-word reply "warm", and each note is saved to a file.
 
-### What it looks like
+### Desktop app
 
-When the prompt cache has gone cold, a card appears above the prompt box. It disappears when the cache is warm again.
+- When the prompt cache has gone cold, a card appears above the prompt box. It disappears when the cache is warm again.
+- The card shows **Send it now** (orange) against **A warm turn** (green), the cost of each, and the buttons **Start fresh** and **Show cache status**.
+- Sending while cold asks **Needs your input**: "Send anyway" or "Don't send", with the cost.
+- The status row has a **Copy handoff** button.
 
 ```
 CACHE TAX
@@ -21,11 +24,17 @@ re-writes up to 82,079 tokens    what it would have cost
 [ Start fresh ]   Show cache status
 ```
 
+### Terminal
+
+- The same card, in text. The picture at its left is replaced by `[>]`, and the cost bars are one row high.
+- The status row's button is labelled **Handoff**.
+- The cold-send question is the same, and so is `/cache-tax handoff`.
+
 ### Features
 
 - **Cold-send guard.** After the cache expires, sending re-writes the whole conversation and costs real money. Before that send goes out, you get "Send anyway / Don't send" with the estimated cost.
 - **The card.** Shows the cost of sending now against a warm turn, with **Start fresh** (writes the handoff and copies it, so you can `/clear` and paste it) and **Show cache status**.
-- **Handoff note.** The status row has a **Copy handoff** button (**Handoff** in the terminal), and `/cache-tax handoff` does the same. The note is copied to the clipboard and saved to `$TMPDIR/cache-tax-handoff-<session id>.md`.
+- **Handoff note.** **Copy handoff** (or **Handoff** in the terminal) and `/cache-tax handoff` both copy the note to the clipboard and save it to `$TMPDIR/cache-tax-handoff-<session id>.md`.
 - **Keep-warm with handoff.** `/keepwarm 2h` keeps the cache warm for two hours. Each ping saves the latest handoff note, so you have a current one when you come back.
 - **Options.** `Cache lifetime` (seconds; `0` makes the cache cold at once, for testing) and `Cache Tax look` (`card`, the default, or `classic` for cache-tax's original row and question).
 
@@ -46,7 +55,7 @@ Do not run it alongside cache-tax: both register `/keepwarm` and `/cache-tax`.
 ### Notes
 
 - A handoff note is longer than a one-word reply, so each keep-warm ping costs more output tokens. The **Ping floor** option limits that spend; set it to 0 to remove the limit.
-- Tested in the Claude desktop app and in the terminal.
+- The desktop card is confirmed in the desktop app. The terminal look is built from the same code but I haven't checked it in a terminal yet.
 
 ### Development
 

@@ -2,11 +2,13 @@
 
 Three small, independent Claude Code plugins ("mods"). Each one is a separate plugin: install only the ones you want.
 
-| Plugin | What it does | Where it shows |
-|---|---|---|
-| [cache-guard](cache-guard/README.md) | Asks before a send that would re-write an expired prompt cache, shows what it costs, and turns the keep-warm ping into a handoff note | A card above the prompt, only while the cache is cold |
-| [usage-widget](usage-widget/README.md) | Shows how much of your usage limit is spent | A bar beside the prompt |
-| [drink-water](drink-water/README.md) | Reminds you to drink every 30 minutes between 08:00 and 18:00 | A 💧 Water button above the usage bar |
+They run wherever Claude Code runs on your machine, in the **Claude desktop app** and in the **terminal**. Each section below shows both.
+
+| Plugin | What it does | Desktop app | Terminal |
+|---|---|---|---|
+| [cache-guard](cache-guard/README.md) | Asks before a send that would re-write an expired prompt cache, shows the cost, and turns the keep-warm ping into a handoff note | A card above the prompt box while the cache is cold, and a "Needs your input" question before a cold send | The same card in text, and a **Handoff** button on the status row |
+| [usage-widget](usage-widget/README.md) | Shows how much of your usage limit is spent | A bar beside the prompt box | The same bar, drawn in text |
+| [drink-water](drink-water/README.md) | Reminds you to drink every 30 minutes between 08:00 and 18:00 | A 💧 Water button above the usage bar, plus a desktop notification | The same button, if the terminal passes mouse clicks through |
 
 ## Install
 
@@ -32,15 +34,20 @@ claude plugin uninstall cache-guard@claude-mods
 
 Requirements: Claude Code 2.1.287 or later for cache-guard. The other two need no setup.
 
+**Cloud sessions:** these plugins are installed on your machine, so they run in the desktop app and the terminal. I haven't checked whether Claude Code's cloud sessions on the web load them.
+
 ---
 
 ## cache-guard
 
 A fork of [cache-tax](https://github.com/karanb192/cache-tax) 2.8.0 (MIT, by Karan Bansal). It keeps cache-tax's guard, status row and options. It changes one thing: the keep-warm ping asks for a **handoff note** instead of the one-word reply "warm", and each note is saved to a file.
 
-### What it looks like
+### Desktop app
 
-When the prompt cache has gone cold, a card appears above the prompt box. It disappears when the cache is warm again.
+- When the prompt cache has gone cold, a card appears above the prompt box. It disappears when the cache is warm again.
+- The card shows **Send it now** (orange) against **A warm turn** (green), the cost of each, and the buttons **Start fresh** and **Show cache status**.
+- Sending while cold asks **Needs your input**: "Send anyway" or "Don't send", with the cost.
+- The status row has a **Copy handoff** button.
 
 ```
 CACHE TAX
@@ -55,11 +62,17 @@ re-writes up to 82,079 tokens    what it would have cost
 [ Start fresh ]   Show cache status
 ```
 
+### Terminal
+
+- The same card, in text. The picture at its left is replaced by `[>]`, and the cost bars are one row high.
+- The status row's button is labelled **Handoff**.
+- The cold-send question is the same, and so is `/cache-tax handoff`.
+
 ### Features
 
 - **Cold-send guard.** After the cache expires, sending re-writes the whole conversation and costs real money. Before that send goes out, you get "Send anyway / Don't send" with the estimated cost.
 - **The card.** Shows the cost of sending now against a warm turn, with **Start fresh** (writes the handoff and copies it, so you can `/clear` and paste it) and **Show cache status**.
-- **Handoff note.** The status row has a **Copy handoff** button (**Handoff** in the terminal), and `/cache-tax handoff` does the same. The note is copied to the clipboard and saved to `$TMPDIR/cache-tax-handoff-<session id>.md`.
+- **Handoff note.** **Copy handoff** (or **Handoff** in the terminal) and `/cache-tax handoff` both copy the note to the clipboard and save it to `$TMPDIR/cache-tax-handoff-<session id>.md`.
 - **Keep-warm with handoff.** `/keepwarm 2h` keeps the cache warm for two hours. Each ping saves the latest handoff note, so you have a current one when you come back.
 - **Options.** `Cache lifetime` (seconds; `0` makes the cache cold at once, for testing) and `Cache Tax look` (`card`, the default, or `classic` for cache-tax's original row and question).
 
@@ -74,7 +87,7 @@ Do not run it alongside cache-tax: both register `/keepwarm` and `/cache-tax`.
 ### Notes
 
 - A handoff note is longer than a one-word reply, so each keep-warm ping costs more output tokens. The **Ping floor** option limits that spend; set it to 0 to remove the limit.
-- Tested in the Claude desktop app and in the terminal.
+- The desktop card is confirmed in the desktop app. The terminal look is built from the same code but I haven't checked it in a terminal yet.
 
 ---
 
@@ -82,7 +95,9 @@ Do not run it alongside cache-tax: both register `/keepwarm` and `/cache-tax`.
 
 A bar beside the prompt box that shows how much of your usage limit is spent.
 
-### What it looks like
+### Desktop app and terminal
+
+Both draw the same bar, made of text cells, beside the prompt box:
 
 ```
 ■■■■■■■■□□ 72%
@@ -91,13 +106,15 @@ A bar beside the prompt box that shows how much of your usage limit is spent.
 - Orange cells are spent. Grey cells are left.
 - A white cell marks where month-end spend will land if the current pace holds. It appears only for monthly spend, and only after about 10% of the month has passed.
 - When the reading is more than 15 minutes old, the time it was taken shows after the percentage.
+- It hides in a narrow prompt box, under 28 columns.
+
+I haven't checked the desktop app's rendering of this bar yet.
 
 ### Features
 
 - Shows the highest of your rate-limit windows (five-hour and weekly) when Claude Code reports them.
 - Shows monthly extra-usage spend from the usage tool. That figure needs extra usage enabled on your plan.
 - Reads the usage tool at most every five minutes. Sessions on the same machine share the reading through `data/budget.json`, so they do not each read. A failed read waits longer before retrying.
-- Needs a prompt box at least 28 columns wide; narrower windows show nothing.
 
 ### Install
 
@@ -115,12 +132,20 @@ claude plugin install usage-widget@claude-mods
 
 A water reminder. A 💧 Water button appears above the usage bar when a drink is due. Click it to reset the count.
 
-### What it looks like
+### Desktop app
+
+- The 💧 Water pill floats above the usage bar. Its border lights up when you hover over it, and a click records the drink.
+- When a reminder falls due, you get a toast and a native desktop notification.
+
+### Terminal
+
+- The same button, drawn in text above the usage bar.
+- Pressing it needs mouse clicks to reach the plugin. I haven't checked this in a terminal yet.
 
 ```
-                        ╭───────────╮
-                        │ 💧 Water  │     ← appears only when a drink is due
-                        ╰───────────╯
+              ╭──────────╮
+              │ 💧 Water │     ← shows only when a drink is due
+              ╰──────────╯
 ■■■■■■■■□□ 72%
 [ prompt box ]
 ```
@@ -129,8 +154,8 @@ A water reminder. A 💧 Water button appears above the usage bar when a drink i
 
 - A reminder is due every 30 minutes between 08:00 and 18:00, local time. The first one falls 30 minutes after your last drink, or at 08:00 if there is no last drink.
 - Clicking the button records the drink and starts the count again.
-- When a reminder falls due, you get a toast and a desktop notification. Each reminder alerts once, however many sessions are open.
-- Works in the terminal and the Claude desktop app. VS Code and the mobile apps don't show the button.
+- Each reminder alerts once, however many sessions are open.
+- Works in the desktop app and the terminal. VS Code and the mobile apps don't show the button.
 
 ### Install
 
