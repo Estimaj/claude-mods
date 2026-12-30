@@ -1,0 +1,9 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "Estimaj" },
+  "plugins": [
+    { "name": "cache-guard", "source": "./cache-guard", "description": "Cache Guard: asks before a cold send and turns the keep-warm ping into a handoff note." },
+    { "name": "usage-widget", "source": "./usage-widget", "description": "Usage widget." },
+    { "name": "drink-water", "source": "./drink-water", "description": "Drink water reminders." }
+  ]
+}

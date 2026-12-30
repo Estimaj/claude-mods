@@ -1,0 +1,6 @@
+{
+  "name": "drink-water",
+  "version": "0.1.0",
+  "description": "A water reminder: a row above the prompt appears every 30 minutes from 8 am to 6 pm, and a click resets the count",
+  "types": "./types/index.d.ts"
+}
