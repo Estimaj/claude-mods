@@ -1,4 +1,4 @@
-types/
+.claude-plugin/types/
 node_modules/
-data/
+usage-widget/data/
 archive/
