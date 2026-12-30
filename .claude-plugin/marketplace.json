@@ -12,12 +12,12 @@
     {
       "name": "usage-widget",
       "source": "./usage-widget",
-      "description": "Shows how much of the subscription rate-limit window is used, as a bar above the prompt"
+      "description": "Shows how much of the subscription rate-limit window is used, as a bar beside the prompt"
     },
     {
       "name": "drink-water",
       "source": "./drink-water",
-      "description": "A water reminder: a row above the prompt appears every 30 minutes from 8 am to 6 pm, and a click resets the count"
+      "description": "A water reminder: a 💧 Water button above the usage bar appears when a drink is due. A reminder falls due 30 minutes after the last drink, between 08:00 and 18:00, and a click resets the count."
     }
   ]
 }

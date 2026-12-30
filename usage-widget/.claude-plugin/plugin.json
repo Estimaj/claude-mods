@@ -1,6 +1,6 @@
 {
   "name": "usage-widget",
-  "version": "0.1.3",
-  "description": "Shows how much of the subscription rate-limit window is used, as a bar above the prompt",
+  "version": "0.1.4",
+  "description": "Shows how much of the subscription rate-limit window is used, as a bar beside the prompt",
   "types": "./types/index.d.ts"
 }

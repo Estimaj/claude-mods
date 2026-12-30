@@ -1,6 +1,6 @@
 {
   "name": "cache-guard",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Cache Guard, a fork of cache-tax 2.8.0. It asks before a cold send, showing the estimated rewrite cost. Its keep-warm ping asks for a handoff note instead of a one-word reply, and saves that note as a file. Requires Claude Code 2.1.287+.",
   "author": {
     "name": "Karan Bansal",
@@ -72,7 +72,7 @@
     "cardStyle": {
       "type": "string",
       "title": "Cache Tax look",
-      "description": "card (the default): a card above the prompt, shown only while the cache is cold, that holds a cold message for Pay and send, Start fresh or Show cache status. classic: the cache-tax row for every state, with the question dialog.",
+      "description": "card (the default): a card above the prompt, shown only while the cache is cold, with the cost of sending now, Start fresh and Show cache status. classic: the cache-tax row for every state, with the question dialog.",
       "default": "card",
       "options": [
         "card",
