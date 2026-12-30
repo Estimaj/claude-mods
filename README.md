@@ -34,7 +34,7 @@ claude plugin uninstall cache-guard@claude-mods
 
 Requirements: Claude Code 2.1.287 or later for cache-guard. The other two need no setup.
 
-**Cloud sessions:** these plugins are installed on your machine, so they run in the desktop app and the terminal. I haven't checked whether Claude Code's cloud sessions on the web load them.
+**Cloud sessions:** these plugins are installed on your machine, so they run in the desktop app and the terminal.
 
 ---
 
@@ -87,7 +87,6 @@ Do not run it alongside cache-tax: both register `/keepwarm` and `/cache-tax`.
 ### Notes
 
 - A handoff note is longer than a one-word reply, so each keep-warm ping costs more output tokens. The **Ping floor** option limits that spend; set it to 0 to remove the limit.
-- The desktop card is confirmed in the desktop app. The terminal look is built from the same code but I haven't checked it in a terminal yet.
 
 ---
 
@@ -107,8 +106,6 @@ Both draw the same bar, made of text cells, beside the prompt box:
 - A white cell marks where month-end spend will land if the current pace holds. It appears only for monthly spend, and only after about 10% of the month has passed.
 - When the reading is more than 15 minutes old, the time it was taken shows after the percentage.
 - It hides in a narrow prompt box, under 28 columns.
-
-I haven't checked the desktop app's rendering of this bar yet.
 
 ### Features
 
@@ -140,7 +137,7 @@ A water reminder. A 💧 Water button appears above the usage bar when a drink i
 ### Terminal
 
 - The same button, drawn in text above the usage bar.
-- Pressing it needs mouse clicks to reach the plugin. I haven't checked this in a terminal yet.
+- In the terminal, the button needs mouse clicks.
 
 ```
               ╭──────────╮

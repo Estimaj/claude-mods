@@ -55,7 +55,6 @@ Do not run it alongside cache-tax: both register `/keepwarm` and `/cache-tax`.
 ### Notes
 
 - A handoff note is longer than a one-word reply, so each keep-warm ping costs more output tokens. The **Ping floor** option limits that spend; set it to 0 to remove the limit.
-- The desktop card is confirmed in the desktop app. The terminal look is built from the same code but I haven't checked it in a terminal yet.
 
 ### Development
 

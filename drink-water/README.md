@@ -12,7 +12,7 @@ A water reminder. A 💧 Water button appears above the usage bar when a drink i
 ### Terminal
 
 - The same button, drawn in text above the usage bar.
-- Pressing it needs mouse clicks to reach the plugin. I haven't checked this in a terminal yet.
+- In the terminal, the button needs mouse clicks.
 
 ```
               ╭──────────╮

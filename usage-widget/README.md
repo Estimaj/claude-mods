@@ -17,8 +17,6 @@ Both draw the same bar, made of text cells, beside the prompt box:
 - When the reading is more than 15 minutes old, the time it was taken shows after the percentage.
 - It hides in a narrow prompt box, under 28 columns.
 
-I haven't checked the desktop app's rendering of this bar yet.
-
 ### Features
 
 - Shows the highest of your rate-limit windows (five-hour and weekly) when Claude Code reports them.
