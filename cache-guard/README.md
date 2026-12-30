@@ -11,24 +11,28 @@ A fork of [cache-tax](https://github.com/karanb192/cache-tax) 2.8.0 (MIT, by Kar
 - Sending while cold asks **Needs your input**: "Send anyway" or "Don't send", with the cost.
 - The status row has a **Copy handoff** button.
 
-```
-CACHE TAX
-The prompt cache is cold
-The prompt cache went cold 0m ago.
+![The cache-guard card above the prompt box, with the Needs your input question](../docs/cache-guard-card-desktop.png)
 
-Send it now                      A warm turn
-$0.02                            $0.00
-████████████████████             ▏
-re-writes up to 82,079 tokens    what it would have cost
-
-[ Start fresh ]   Show cache status
-```
+*Illustration of the desktop app: the card above the prompt box while the cache is cold, and the question before a cold send.*
 
 ### Terminal
 
 - The same card, in text. The picture at its left is replaced by `[>]`, and the cost bars are one row high.
 - The status row's button is labelled **Handoff**.
 - The cold-send question is the same, and so is `/cache-tax handoff`.
+
+```
+[>] CACHE TAX
+    The prompt cache is cold
+    The prompt cache went cold 0m ago.
+
+Send it now                                 A warm turn
+$0.02                                       $0.00
+████████████████████                        ▏
+re-writes up to 82,079 tokens at $0.2/MTok  what it would have cost
+
+[ Start fresh ]   Show cache status
+```
 
 ### Features
 
@@ -64,7 +68,7 @@ claude plugin test .
 npx -p typescript tsc -p .
 ```
 
-The suite has 827 tests: cache-tax's 807, which run in the classic look (a wrapper around `test` in `tests/register.test.ts` sets it), plus 20 for the changes in this fork. `.claude-plugin/types/` is written by Claude Code when the plugin loads; the typecheck reads it.
+The tests cover both looks. cache-tax's original tests run in the classic look (a wrapper around `test` in `tests/register.test.ts` sets it), and the tests for this fork's changes cover the card, the handoff note and `/cache-tax handoff`. `.claude-plugin/types/` is written by Claude Code when the plugin loads; the typecheck reads it.
 
 - `hooks/register.ts` holds the changes: the handoff ping, the saved note, the Copy handoff button, the card and `/cache-tax handoff`.
 - `LICENSE` is cache-tax's MIT license, which applies to this fork.

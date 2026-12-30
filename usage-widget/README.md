@@ -4,17 +4,25 @@ Part of [claude-mods](../README.md), a set of three independent plugins. Install
 
 A bar beside the prompt box that shows how much of your usage limit is spent.
 
-### Desktop app and terminal
+### Desktop app
 
-Both draw the same bar, made of text cells, beside the prompt box:
+![The usage bar beside the prompt box in the desktop app](../docs/usage-widget-desktop.png)
+
+*Illustration of the desktop app: the bar beside the prompt box, with the percentage.*
+
+### Terminal
+
+The same bar, drawn in text beside the prompt box. Colours don't show in a text block.
 
 ```
-■■■■■■■■□□ 72%
+■■■■■■■■■■ 72%
 ```
+
+### Reading the bar
 
 - Orange cells are spent. Grey cells are left.
 - A white cell marks where month-end spend will land if the current pace holds. It appears only for monthly spend, and only after about 10% of the month has passed.
-- When the reading is more than 15 minutes old, the time it was taken shows after the percentage.
+- When a monthly-spend reading is more than 15 minutes old, the time it was taken shows after the percentage.
 - It hides in a narrow prompt box, under 28 columns.
 
 ### Features
@@ -37,4 +45,4 @@ claude plugin install usage-widget@claude-mods
 
 ### Notes
 
-- `data/budget.json` is created on each machine when the widget runs. It is not in this repository and is not shared.
+- `data/budget.json` is created on each machine when the widget runs. It is not in this repository and is not shared between machines.

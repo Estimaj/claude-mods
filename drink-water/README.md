@@ -9,22 +9,28 @@ A water reminder. A 💧 Water button appears above the usage bar when a drink i
 - The 💧 Water pill floats above the usage bar. Its border lights up when you hover over it, and a click records the drink.
 - When a reminder falls due, you get a toast and a native desktop notification.
 
+![Illustration of the Water pill above the usage bar, resting and hovered](../docs/drink-water-pill.svg)
+
+*Illustration, not a screenshot: drawn from the plugin's code. It shows the pill in its two states, and in place above the usage bar.*
+
 ### Terminal
 
 - The same button, drawn in text above the usage bar.
 - In the terminal, the button needs mouse clicks.
 
 ```
-              ╭──────────╮
-              │ 💧 Water │     ← shows only when a drink is due
-              ╰──────────╯
-■■■■■■■■□□ 72%
-[ prompt box ]
+                          ╭──────────╮
+                          │ 💧 Water │   ← shows only when a drink is due
+                          ╰──────────╯
+╭──────────────────────────────────────────────╮
+│ Type / for commands                          │
+╰──────────────────────────────────────────────╯
+Haiku 5.5                       ■■■■■■■■■■ 72%
 ```
 
 ### Features
 
-- A reminder is due every 30 minutes between 08:00 and 18:00, local time. The first one falls 30 minutes after your last drink, or at 08:00 if there is no last drink.
+- A reminder falls due 30 minutes after your last drink, between 08:00 and 18:00, local time. With no drink yet, the first one falls at 08:00. Once a reminder is due, the button stays until you click it. From 18:00 there are no reminders until 08:00 the next day.
 - Clicking the button records the drink and starts the count again.
 - Each reminder alerts once, however many sessions are open.
 - Works in the desktop app and the terminal. VS Code and the mobile apps don't show the button.

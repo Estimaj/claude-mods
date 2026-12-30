@@ -2,13 +2,13 @@
 
 Three small, independent Claude Code plugins ("mods"). Each one is a separate plugin: install only the ones you want.
 
-They run wherever Claude Code runs on your machine, in the **Claude desktop app** and in the **terminal**. Each section below shows both.
+They run in the **Claude desktop app** and in the **terminal**. Each section below covers both.
 
 | Plugin | What it does | Desktop app | Terminal |
 |---|---|---|---|
 | [cache-guard](cache-guard/README.md) | Asks before a send that would re-write an expired prompt cache, shows the cost, and turns the keep-warm ping into a handoff note | A card above the prompt box while the cache is cold, and a "Needs your input" question before a cold send | The same card in text, and a **Handoff** button on the status row |
 | [usage-widget](usage-widget/README.md) | Shows how much of your usage limit is spent | A bar beside the prompt box | The same bar, drawn in text |
-| [drink-water](drink-water/README.md) | Reminds you to drink every 30 minutes between 08:00 and 18:00 | A 💧 Water button above the usage bar, plus a desktop notification | The same button, if the terminal passes mouse clicks through |
+| [drink-water](drink-water/README.md) | Reminds you to drink 30 minutes after each drink, between 08:00 and 18:00 | A 💧 Water button above the usage bar, plus a desktop notification | The same button, if the terminal passes mouse clicks through |
 
 ## Install
 
@@ -49,24 +49,28 @@ A fork of [cache-tax](https://github.com/karanb192/cache-tax) 2.8.0 (MIT, by Kar
 - Sending while cold asks **Needs your input**: "Send anyway" or "Don't send", with the cost.
 - The status row has a **Copy handoff** button.
 
-```
-CACHE TAX
-The prompt cache is cold
-The prompt cache went cold 0m ago.
+![The cache-guard card above the prompt box, with the Needs your input question](docs/cache-guard-card-desktop.png)
 
-Send it now                      A warm turn
-$0.02                            $0.00
-████████████████████             ▏
-re-writes up to 82,079 tokens    what it would have cost
-
-[ Start fresh ]   Show cache status
-```
+*Illustration of the desktop app: the card above the prompt box while the cache is cold, and the question before a cold send.*
 
 ### Terminal
 
 - The same card, in text. The picture at its left is replaced by `[>]`, and the cost bars are one row high.
 - The status row's button is labelled **Handoff**.
 - The cold-send question is the same, and so is `/cache-tax handoff`.
+
+```
+[>] CACHE TAX
+    The prompt cache is cold
+    The prompt cache went cold 0m ago.
+
+Send it now                                 A warm turn
+$0.02                                       $0.00
+████████████████████                        ▏
+re-writes up to 82,079 tokens at $0.2/MTok  what it would have cost
+
+[ Start fresh ]   Show cache status
+```
 
 ### Features
 
@@ -77,6 +81,12 @@ re-writes up to 82,079 tokens    what it would have cost
 - **Options.** `Cache lifetime` (seconds; `0` makes the cache cold at once, for testing) and `Cache Tax look` (`card`, the default, or `classic` for cache-tax's original row and question).
 
 ### Install
+
+```bash
+claude plugin marketplace add Estimaj/claude-mods
+```
+
+Then:
 
 ```bash
 claude plugin install cache-guard@claude-mods
@@ -94,17 +104,25 @@ Do not run it alongside cache-tax: both register `/keepwarm` and `/cache-tax`.
 
 A bar beside the prompt box that shows how much of your usage limit is spent.
 
-### Desktop app and terminal
+### Desktop app
 
-Both draw the same bar, made of text cells, beside the prompt box:
+![The usage bar beside the prompt box in the desktop app](docs/usage-widget-desktop.png)
+
+*Illustration of the desktop app: the bar beside the prompt box, with the percentage.*
+
+### Terminal
+
+The same bar, drawn in text beside the prompt box. Colours don't show in a text block.
 
 ```
-■■■■■■■■□□ 72%
+■■■■■■■■■■ 72%
 ```
+
+### Reading the bar
 
 - Orange cells are spent. Grey cells are left.
 - A white cell marks where month-end spend will land if the current pace holds. It appears only for monthly spend, and only after about 10% of the month has passed.
-- When the reading is more than 15 minutes old, the time it was taken shows after the percentage.
+- When a monthly-spend reading is more than 15 minutes old, the time it was taken shows after the percentage.
 - It hides in a narrow prompt box, under 28 columns.
 
 ### Features
@@ -116,12 +134,18 @@ Both draw the same bar, made of text cells, beside the prompt box:
 ### Install
 
 ```bash
+claude plugin marketplace add Estimaj/claude-mods
+```
+
+Then:
+
+```bash
 claude plugin install usage-widget@claude-mods
 ```
 
 ### Notes
 
-- `data/budget.json` is created on each machine when the widget runs. It is not in this repository and is not shared.
+- `data/budget.json` is created on each machine when the widget runs. It is not in this repository and is not shared between machines.
 
 ---
 
@@ -134,27 +158,39 @@ A water reminder. A 💧 Water button appears above the usage bar when a drink i
 - The 💧 Water pill floats above the usage bar. Its border lights up when you hover over it, and a click records the drink.
 - When a reminder falls due, you get a toast and a native desktop notification.
 
+![Illustration of the Water pill above the usage bar, resting and hovered](docs/drink-water-pill.svg)
+
+*Illustration, not a screenshot: drawn from the plugin's code. It shows the pill in its two states, and in place above the usage bar.*
+
 ### Terminal
 
 - The same button, drawn in text above the usage bar.
 - In the terminal, the button needs mouse clicks.
 
 ```
-              ╭──────────╮
-              │ 💧 Water │     ← shows only when a drink is due
-              ╰──────────╯
-■■■■■■■■□□ 72%
-[ prompt box ]
+                          ╭──────────╮
+                          │ 💧 Water │   ← shows only when a drink is due
+                          ╰──────────╯
+╭──────────────────────────────────────────────╮
+│ Type / for commands                          │
+╰──────────────────────────────────────────────╯
+Haiku 5.5                       ■■■■■■■■■■ 72%
 ```
 
 ### Features
 
-- A reminder is due every 30 minutes between 08:00 and 18:00, local time. The first one falls 30 minutes after your last drink, or at 08:00 if there is no last drink.
+- A reminder falls due 30 minutes after your last drink, between 08:00 and 18:00, local time. With no drink yet, the first one falls at 08:00. Once a reminder is due, the button stays until you click it. From 18:00 there are no reminders until 08:00 the next day.
 - Clicking the button records the drink and starts the count again.
 - Each reminder alerts once, however many sessions are open.
 - Works in the desktop app and the terminal. VS Code and the mobile apps don't show the button.
 
 ### Install
+
+```bash
+claude plugin marketplace add Estimaj/claude-mods
+```
+
+Then:
 
 ```bash
 claude plugin install drink-water@claude-mods
