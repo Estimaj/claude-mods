@@ -1,0 +1,144 @@
+# claude-mods
+
+Three small, independent Claude Code plugins ("mods"). Each one is a separate plugin: install only the ones you want.
+
+| Plugin | What it does | Where it shows |
+|---|---|---|
+| [cache-guard](cache-guard/README.md) | Asks before a send that would re-write an expired prompt cache, shows what it costs, and turns the keep-warm ping into a handoff note | A card above the prompt, only while the cache is cold |
+| [usage-widget](usage-widget/README.md) | Shows how much of your usage limit is spent | A bar beside the prompt |
+| [drink-water](drink-water/README.md) | Reminds you to drink every 30 minutes between 08:00 and 18:00 | A 💧 Water button above the usage bar |
+
+## Install
+
+Add this marketplace once on each machine:
+
+```bash
+claude plugin marketplace add Estimaj/claude-mods
+```
+
+Then install the plugin you want:
+
+```bash
+claude plugin install cache-guard@claude-mods
+claude plugin install usage-widget@claude-mods
+claude plugin install drink-water@claude-mods
+```
+
+Start a new session, or run `/reload-plugins`, to load them. To remove one:
+
+```bash
+claude plugin uninstall cache-guard@claude-mods
+```
+
+Requirements: Claude Code 2.1.287 or later for cache-guard. The other two need no setup.
+
+---
+
+## cache-guard
+
+A fork of [cache-tax](https://github.com/karanb192/cache-tax) 2.8.0 (MIT, by Karan Bansal). It keeps cache-tax's guard, status row and options. It changes one thing: the keep-warm ping asks for a **handoff note** instead of the one-word reply "warm", and each note is saved to a file.
+
+### What it looks like
+
+When the prompt cache has gone cold, a card appears above the prompt box. It disappears when the cache is warm again.
+
+```
+CACHE TAX
+The prompt cache is cold
+The prompt cache went cold 0m ago.
+
+Send it now                      A warm turn
+$0.02                            $0.00
+████████████████████             ▏
+re-writes up to 82,079 tokens    what it would have cost
+
+[ Start fresh ]   Show cache status
+```
+
+### Features
+
+- **Cold-send guard.** After the cache expires, sending re-writes the whole conversation and costs real money. Before that send goes out, you get "Send anyway / Don't send" with the estimated cost.
+- **The card.** Shows the cost of sending now against a warm turn, with **Start fresh** (writes the handoff and copies it, so you can `/clear` and paste it) and **Show cache status**.
+- **Handoff note.** The status row has a **Copy handoff** button (**Handoff** in the terminal), and `/cache-tax handoff` does the same. The note is copied to the clipboard and saved to `$TMPDIR/cache-tax-handoff-<session id>.md`.
+- **Keep-warm with handoff.** `/keepwarm 2h` keeps the cache warm for two hours. Each ping saves the latest handoff note, so you have a current one when you come back.
+- **Options.** `Cache lifetime` (seconds; `0` makes the cache cold at once, for testing) and `Cache Tax look` (`card`, the default, or `classic` for cache-tax's original row and question).
+
+### Install
+
+```bash
+claude plugin install cache-guard@claude-mods
+```
+
+Do not run it alongside cache-tax: both register `/keepwarm` and `/cache-tax`.
+
+### Notes
+
+- A handoff note is longer than a one-word reply, so each keep-warm ping costs more output tokens. The **Ping floor** option limits that spend; set it to 0 to remove the limit.
+- Tested in the Claude desktop app and in the terminal.
+
+---
+
+## usage-widget
+
+A bar beside the prompt box that shows how much of your usage limit is spent.
+
+### What it looks like
+
+```
+■■■■■■■■□□ 72%
+```
+
+- Orange cells are spent. Grey cells are left.
+- A white cell marks where month-end spend will land if the current pace holds. It appears only for monthly spend, and only after about 10% of the month has passed.
+- When the reading is more than 15 minutes old, the time it was taken shows after the percentage.
+
+### Features
+
+- Shows the highest of your rate-limit windows (five-hour and weekly) when Claude Code reports them.
+- Shows monthly extra-usage spend from the usage tool. That figure needs extra usage enabled on your plan.
+- Reads the usage tool at most every five minutes. Sessions on the same machine share the reading through `data/budget.json`, so they do not each read. A failed read waits longer before retrying.
+- Needs a prompt box at least 28 columns wide; narrower windows show nothing.
+
+### Install
+
+```bash
+claude plugin install usage-widget@claude-mods
+```
+
+### Notes
+
+- `data/budget.json` is created on each machine when the widget runs. It is not in this repository and is not shared.
+
+---
+
+## drink-water
+
+A water reminder. A 💧 Water button appears above the usage bar when a drink is due. Click it to reset the count.
+
+### What it looks like
+
+```
+                        ╭───────────╮
+                        │ 💧 Water  │     ← appears only when a drink is due
+                        ╰───────────╯
+■■■■■■■■□□ 72%
+[ prompt box ]
+```
+
+### Features
+
+- A reminder is due every 30 minutes between 08:00 and 18:00, local time. The first one falls 30 minutes after your last drink, or at 08:00 if there is no last drink.
+- Clicking the button records the drink and starts the count again.
+- When a reminder falls due, you get a toast and a desktop notification. Each reminder alerts once, however many sessions are open.
+- Works in the terminal and the Claude desktop app. VS Code and the mobile apps don't show the button.
+
+### Install
+
+```bash
+claude plugin install drink-water@claude-mods
+```
+
+### Notes
+
+- The button floats above the usage bar, so it looks best with **usage-widget** installed too.
+- The last-drink time is stored by Claude Code on this machine, so each machine keeps its own count.
